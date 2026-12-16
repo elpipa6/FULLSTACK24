@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="JavaCraft Atelier: Formación editorial y técnica en Java 21 LTS, Spring Boot 3, Virtual Threads, Arquitectura Hexagonal y Microservicios con Kafka.">
+  <title>JavaCraft Atelier — Ingeniería Java Moderna &amp; Sistemas Backend</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171311'/%3E%3Cpath d='M9 22h14M11 18c2 1.4 8 1.4 10 0M15 7c0 2.5-2 3.5-2 6M19 8.5c0 2-1.6 2.8-1.6 4.8' stroke='%23D6451B' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../Jose Alvarez/index.css">
+</head>
+
+<body>
+  <!-- Top Technical Masthead Bar -->
+  <div class="masthead-strip" aria-label="Información de edición">
+    <div class="container masthead-inner">
+      <span class="mono-tag">EDICIÓN 2026 // OPENJDK 21 LTS &amp; SPRING BOOT 3.4</span>
+      <span class="mono-tag masthead-right">PRÓXIMA COHORTE MENTORIZADA: LUNES 14</span>
+    </div>
+  </div>
+
+  <!-- Sticky Architectural Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#inicio" class="brand" aria-label="JavaCraft Atelier Inicio">
+        <span class="brand-stamp" aria-hidden="true">JC</span>
+        <span class="brand-name">JavaCraft<span class="brand-sub">Atelier</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#evolucion"><span>01</span> Evolución</a>
+        <a href="#expediente"><span>02</span> Expediente</a>
+        <a href="#arquitectura"><span>03</span> Arquitectura</a>
+        <a href="#produccion"><span>04</span> Casos</a>
+        <a href="#faq"><span>05</span> FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#despacho" class="btn btn-outline">Clase gratis</a>
+        <a href="#expediente" class="btn btn-ink">Explorar cursos</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false"
+          aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#evolucion" class="mobile-link">01 — De Java 8 a Java 21</a>
+      <a href="#expediente" class="mobile-link">02 — Expediente de Cursos</a>
+      <a href="#arquitectura" class="mobile-link">03 — Mapa de Arquitectura</a>
+      <a href="#produccion" class="mobile-link">04 — Casos en Producción</a>
+      <a href="#faq" class="mobile-link">05 — Preguntas Frecuentes</a>
+      <div class="mobile-menu-cta">
+        <a href="#despacho" class="btn btn-outline btn-full">Masterclass gratuita</a>
+        <a href="#expediente" class="btn btn-ink btn-full">Explorar cursos</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Asymmetric Editorial Hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero-layout">
+        <div class="hero-editorial">
+          <div class="kicker">
+            <span class="kicker-rule" aria-hidden="true"></span>
+            ESCUELA DE INGENIERÍA BACKEND JVM
+          </div>
+
+          <h1 class="hero-title">
+            Código Java que <em class="serif-italic">resiste el paso del tiempo</em> en producción.
+          </h1>
+
+          <p class="hero-lead">
+            Formación artesanal sin relleno comercial. Aprende Java 21 LTS, Virtual Threads, Spring Boot 3 y
+            Arquitectura Hexagonal diseñando sistemas que compilan limpio, escalan sin miedo y pasan code reviews
+            senior.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#expediente" class="btn btn-copper btn-lg">
+              Abrir expediente de cursos
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#evolucion" class="link-arrow">
+              Ver comparativa Java 8 → 21
+            </a>
+          </div>
+
+          <dl class="spec-strip">
+            <div class="spec-cell">
+              <dt>ALUMNOS ACTIVOS</dt>
+              <dd>+14,200 devs</dd>
+            </div>
+            <div class="spec-cell">
+              <dt>ESTÁNDAR TÉCNICO</dt>
+              <dd>Java 21 &amp; Loom</dd>
+            </div>
+            <div class="spec-cell">
+              <dt>ENTREGABLES</dt>
+              <dd>Tests + CI/CD</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Specimen Workbench (Dark Espresso Contrast Module) -->
+        <aside class="specimen-panel" aria-label="Banco de pruebas JVM interactivo">
+          <div class="specimen-top">
+            <span class="mono-tag">SPECIMEN // JVM-21.0.5</span>
+            <div class="specimen-tabs" role="tablist" aria-label="Ejemplos de código Java">
+              <button class="spec-tab active" role="tab" aria-selected="true"
+                data-snippet="threads">VirtualThreads.java</button>
+              <button class="spec-tab" role="tab" aria-selected="false" data-snippet="records">SealedPago.java</button>
+              <button class="spec-tab" role="tab" aria-selected="false" data-snippet="hexagonal">OrderPort.java</button>
+            </div>
+          </div>
+
+          <pre class="specimen-code"><code id="codeDisplay"></code></pre>
+
+          <!-- Interactive Thread Architecture Visualizer -->
+          <div class="loom-meter">
+            <div class="loom-meter-head">
+              <span class="mono-tag">SIMULADOR DE CONCURRENCIA (10,000 PETICIONES HTTP)</span>
+              <div class="loom-toggle" role="group" aria-label="Modo de hilos JVM">
+                <button type="button" class="loom-btn" data-mode="platform">Platform Threads</button>
+                <button type="button" class="loom-btn active" data-mode="virtual">Virtual Threads</button>
+              </div>
+            </div>
+            <div class="loom-stats" id="loomStats">
+              <!-- Populated by index.js -->
+            </div>
+          </div>
+
+          <div class="specimen-footer">
+            <pre class="specimen-out"
+              id="terminalOutput">Pulsa "Compilar y ejecutar" para verificar salida en OpenJDK 21.</pre>
+            <button class="btn btn-copper btn-sm" id="runCodeBtn" type="button">Compilar y ejecutar</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 01: Interactive Legacy vs Modern Java Morph -->
+    <section class="section hairline-top" id="evolucion">
+      <div class="container">
+        <div class="section-intro">
+          <div class="section-index">01 // POR QUÉ JAVA HOY</div>
+          <div class="section-head-split">
+            <h2 class="section-title">¿Sigues pensando que Java es <em class="serif-italic">verboso y lento</em>?</h2>
+            <p class="section-copy">
+              El Java moderno elimina el 60% del boilerplate histórico. Alterna entre estilos para comprobar cómo ha
+              evolucionado el lenguaje que impulsa el backend empresarial.
+            </p>
+          </div>
+        </div>
+
+        <div class="morph-workbench">
+          <div class="morph-controls">
+            <div class="morph-scenarios" role="tablist" aria-label="Escenarios de código Java">
+              <button class="scenario-btn active" role="tab" aria-selected="true" data-scenario="dto">01. Modelos
+                Inmutables</button>
+              <button class="scenario-btn" role="tab" aria-selected="false" data-scenario="switch">02. Lógica de
+                Dominio</button>
+              <button class="scenario-btn" role="tab" aria-selected="false" data-scenario="http">03. Cliente HTTP
+                Concurrente</button>
+            </div>
+
+            <div class="era-switch" role="group" aria-label="Versión de Java">
+              <button type="button" class="era-btn" data-era="java8">Java 8 (2014)</button>
+              <button type="button" class="era-btn active" data-era="java21">Java 21 LTS (Hoy)</button>
+            </div>
+          </div>
+
+          <div class="morph-stage">
+            <div class="morph-code-pane">
+              <div class="pane-header">
+                <span id="morphFilename">Factura.java</span>
+                <span class="pane-badge" id="morphBadge">Java 21 • 4 líneas</span>
+              </div>
+              <pre class="morph-pre"><code id="morphCode"></code></pre>
+            </div>
+            <div class="morph-notes-pane" id="morphNotes">
+              <!-- Populated by index.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Master-Detail Course Dossier -->
+    <section class="section hairline-top" id="expediente">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <div class="section-index">02 // EXPEDIENTE ACADÉMICO JOSE ALVAREZ</div>
+            <h2 class="section-title">Seis programas diseñados como <em class="serif-italic">piezas de relojería</em>
+            </h2>
+          </div>
+
+          <div class="filter-tabs" role="group" aria-label="Filtrar cursos por especialidad">
+            <button class="filter-pill active" data-filter="all">Todos (6)</button>
+            <button class="filter-pill" data-filter="fundamentos">Core &amp; Testing</button>
+            <button class="filter-pill" data-filter="backend">Spring &amp; Loom</button>
+            <button class="filter-pill" data-filter="arquitectura">Arquitectura</button>
+          </div>
+        </div>
+
+        <div class="dossier-layout">
+          <!-- Left: Architectural Course Index -->
+          <div class="dossier-list" id="courseIndexList" role="listbox" aria-label="Índice de cursos">
+            <!-- Rendered by index.js -->
+          </div>
+
+          <!-- Right: Sticky Course Dossier Inspector -->
+          <aside class="dossier-inspector" id="courseInspector" aria-live="polite">
+            <!-- Rendered by index.js -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: 4-Layer System Architecture Blueprint -->
+    <section class="section hairline-top" id="arquitectura">
+      <div class="container">
+        <div class="section-intro">
+          <div class="section-index">03 // RUTA DE INGENIERÍA</div>
+          <div class="section-head-split">
+            <h2 class="section-title">De la primera clase a <em class="serif-italic">sistemas distribuidos</em></h2>
+            <p class="section-copy">
+              Sigue las cuatro capas progresivas. Cada etapa construye sobre la anterior hasta dejarte listo para
+              liderar proyectos backend reales.
+            </p>
+          </div>
+        </div>
+
+        <div class="blueprint-grid">
+          <div class="blueprint-layers" role="tablist" aria-label="Capas de aprendizaje Java">
+            <button class="layer-card active" role="tab" aria-selected="true" data-stage="0">
+              <span class="layer-code">CAPA 01</span>
+              <strong>Núcleo Java 21 &amp; POO</strong>
+              <span class="layer-meta">Semanas 1–4 • Principiante</span>
+            </button>
+            <button class="layer-card" role="tab" aria-selected="false" data-stage="1">
+              <span class="layer-code">CAPA 02</span>
+              <strong>Streams, SQL &amp; Loom</strong>
+              <span class="layer-meta">Semanas 5–8 • Intermedio</span>
+            </button>
+            <button class="layer-card" role="tab" aria-selected="false" data-stage="2">
+              <span class="layer-code">CAPA 03</span>
+              <strong>Spring Boot 3 &amp; Seguridad</strong>
+              <span class="layer-meta">Semanas 9–14 • Profesional</span>
+            </button>
+            <button class="layer-card" role="tab" aria-selected="false" data-stage="3">
+              <span class="layer-code">CAPA 04</span>
+              <strong>Hexagonal, Kafka &amp; K8s</strong>
+              <span class="layer-meta">Semanas 15–20 • Senior</span>
+            </button>
+          </div>
+
+          <div class="blueprint-detail" id="roadmapDetail">
+            <!-- Populated by index.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Dark Espresso Contrast Band (Production Case Studies) -->
+    <section class="section-dark" id="produccion">
+      <div class="container">
+        <div class="dark-header">
+          <div>
+            <div class="section-index index-copper">04 // LABORATORIO EN PRODUCCIÓN</div>
+            <h2 class="section-title">Tres arquitecturas reales que <em class="serif-italic">desplegarás en tu
+                GitHub</em></h2>
+          </div>
+          <p class="dark-subtitle">
+            Nada de listas de tareas ni calculadoras. Cada programa culmina con un sistema documentado, testeado con
+            contenedores reales y listo para defender en entrevista técnica.
+          </p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-dossier">
+            <div class="case-top">
+              <span class="mono-tag">CASO #01 // FINTECH CORE</span>
+              <span class="case-metric">p99 &lt; 14 ms</span>
+            </div>
+            <h3>Pasarela de Pagos Idempotente</h3>
+            <p>
+              API REST en Spring Boot 3 con llaves de idempotencia, bloqueo optimista en PostgreSQL, migraciones Flyway
+              y trazabilidad con OpenTelemetry.
+            </p>
+            <div class="case-stack">
+              <span>Java 21</span>
+              <span>Spring Security 6</span>
+              <span>Testcontainers</span>
+            </div>
+          </article>
+
+          <article class="case-dossier">
+            <div class="case-top">
+              <span class="mono-tag">CASO #02 // CONCURRENCIA</span>
+              <span class="case-metric">10k req/s</span>
+            </div>
+            <h3>Motor de Reservas con Loom</h3>
+            <p>
+              Servicio de alta concurrencia usando Virtual Threads y Structured Concurrency para coordinar inventario,
+              precios y caché Redis sin agotar hilos del SO.
+            </p>
+            <div class="case-stack">
+              <span>Project Loom</span>
+              <span>Redis</span>
+              <span>JMH Benchmark</span>
+            </div>
+          </article>
+
+          <article class="case-dossier">
+            <div class="case-top">
+              <span class="mono-tag">CASO #03 // EVENT-DRIVEN</span>
+              <span class="case-metric">Zero Data Loss</span>
+            </div>
+            <h3>Plataforma Logística con Kafka</h3>
+            <p>
+              Tres microservicios en Arquitectura Hexagonal comunicados vía Apache Kafka, implementando patrón
+              Transactional Outbox y Dead Letter Queues.
+            </p>
+            <div class="case-stack">
+              <span>Apache Kafka</span>
+              <span>Hexagonal + DDD</span>
+              <span>Docker &amp; Helm</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Editorial Field Notes (Testimonials) & FAQ -->
+    <section class="section hairline-top" id="notas">
+      <div class="container">
+        <div class="section-intro">
+          <div class="section-index">05 // NOTAS DE ALUMNOS</div>
+          <h2 class="section-title">Ingenieros que <em class="serif-italic">ya escriben en producción</em></h2>
+        </div>
+
+        <div class="notes-grid">
+          <blockquote class="note-card">
+            <span class="note-ref">REF // ML-2026</span>
+            <p>
+              “Pasé de mantener código legacy en Java 8 a liderar nuestra migración a Java 21 y Spring Boot 3. El módulo
+              de Testcontainers eliminó por completo nuestros deploys a ciegas.”
+            </p>
+            <footer>
+              <strong>Carlos Mendoza</strong>
+              <span>Senior Backend Engineer • Mercado Libre</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="note-card">
+            <span class="note-ref">REF // NTT-2026</span>
+            <p>
+              “Venía del ecosistema frontend y Java me parecía inaccesible. Explicar POO, Records y JPA desde la
+              arquitectura real hizo que todo encajara. Conseguí rol backend en 4 meses.”
+            </p>
+            <footer>
+              <strong>Lucía Ramírez</strong>
+              <span>Java Developer • NTT Data</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="note-card">
+            <span class="note-ref">REF // STD-2026</span>
+            <p>
+              “El expediente de Arquitectura Hexagonal y Kafka es oro puro. Implementé el patrón Outbox exactamente como
+              lo practicamos en el laboratorio durante mi prueba técnica.”
+            </p>
+            <footer>
+              <strong>Diego Gutiérrez</strong>
+              <span>Tech Lead • Santander Digital</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section hairline-top" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-aside">
+          <div class="section-index">06 // CONSULTAS</div>
+          <h2 class="section-title">Preguntas <em class="serif-italic">frecuentes</em></h2>
+          <p class="section-copy">
+            Resolvemos las dudas clave sobre nivel de entrada, herramientas, mentoría y certificación técnica.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>¿Necesito saber programar antes de entrar?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                No si inicias por <strong>Java 21 LTS desde Cero</strong>. Configuramos el entorno paso a paso y
+                construimos criterio de ingeniería desde las bases. Si ya programas en otro lenguaje o en Java 8, puedes
+                comenzar directo por Spring Boot 3 o Concurrencia Loom.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>¿El acceso incluye actualizaciones de futuras versiones LTS?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Sí. Cada curso adquirido incluye acceso de por vida a los vídeos, repositorios privados en GitHub y
+                todas las revisiones de futuras versiones LTS de Java y Spring Boot.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>¿Cómo funcionan las revisiones de código (Code Reviews)?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Al finalizar cada proyecto integrador abres un Pull Request en nuestro repositorio de cohorte. Un
+                ingeniero backend senior revisa tu arquitectura, nombrado, manejo de excepciones y cobertura de tests
+                con feedback accionable.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>¿Qué equipo o sistema operativo necesito?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Funciona en Windows, macOS o Linux con al menos 8 GB de RAM. Trabajamos con OpenJDK 21, IntelliJ IDEA
+                Community (gratuito) y Docker Desktop.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Masterclass Dispatch -->
+    <section class="section hairline-top" id="despacho">
+      <div class="container">
+        <div class="dispatch-card">
+          <div class="dispatch-copy">
+            <span class="mono-tag index-copper">DESPACHO GRATUITO // MASTERCLASS 60 MIN</span>
+            <h2>Construye tu primera API REST en <em class="serif-italic">Java 21 + Spring Boot 3</em></h2>
+            <p>
+              Recibe el vídeo sin cortes, el repositorio inicial en GitHub y nuestra hoja de referencia de Virtual
+              Threads &amp; Records directamente en tu bandeja.
+            </p>
+          </div>
+          <form class="dispatch-form" id="leadForm" novalidate>
+            <label for="emailInput" class="sr-only">Correo electrónico</label>
+            <div class="dispatch-input-row">
+              <input type="email" id="emailInput" name="email" placeholder="nombre@empresa.com" required
+                autocomplete="email">
+              <button type="submit" class="btn btn-copper">Enviar acceso</button>
+            </div>
+            <p class="form-note" id="formFeedback">Sin spam comercial. Baja instantánea en un clic.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Architectural Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#inicio" class="brand">
+          <span class="brand-stamp" aria-hidden="true">JC</span>
+          <span class="brand-name">JavaCraft<span class="brand-sub">Atelier</span></span>
+        </a>
+        <p class="footer-about">
+          Taller independiente de ingeniería backend especializado en la JVM, Spring Boot y sistemas distribuidos de
+          alta fiabilidad.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>EXPEDIENTES</h4>
+        <a href="#expediente">Java 21 desde Cero</a>
+        <a href="#expediente">Spring Boot 3 Pro</a>
+        <a href="#expediente">Concurrencia Loom</a>
+        <a href="#expediente">Arquitectura Hexagonal</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>ATELIER</h4>
+        <a href="#evolucion">Java 8 vs Java 21</a>
+        <a href="#arquitectura">Ruta de 4 capas</a>
+        <a href="#produccion">Casos reales</a>
+        <a href="#faq">Consultas frecuentes</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>CONTACTO</h4>
+        <a href="#despacho">Masterclass gratuita</a>
+        <a href="mailto:hola@javacraft.dev">hola@javacraft.dev</a>
+        <span class="mono-tag footer-stamp">BUILD 2026.12 • JVM 21 LTS</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 JavaCraft Atelier. Todos los derechos reservados.</span>
+      <span>Compilado con rigor técnico y espresso.</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Syllabus Modal (also usable on demand) -->
+  <div class="modal-backdrop" id="courseModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar expediente">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../Jose Alvarez/index.js" defer></script>
+</body>
+
+</html>
