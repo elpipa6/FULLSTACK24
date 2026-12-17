@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaPro 2026 — Curso Completo de Java 21 y Spring Boot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <!-- Navegación -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">☕</span>
+        <span>Java-Indalecio COcunubo<strong>Pro</strong></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+        <a href="#beneficios">Beneficios</a>
+        <a href="#temario">Temario</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#precios">Precios</a>
+        <a href="#faq">FAQ</a>
+        <a href="#inscripcion" class="btn btn-primary btn-sm nav-cta">Inscribirme</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">Edición 2026 • Java 21 LTS + Spring Boot 3</span>
+          <h1>Domina <span class="highlight">Java</span> desde cero hasta arquitectura backend profesional</h1>
+          <p class="hero-subtitle">
+            Aprende Programación Orientada a Objetos, Streams, concurrencia moderna, APIs REST con Spring Boot,
+            testing con JUnit 5 y despliegue con Docker construyendo proyectos reales.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#inscripcion" class="btn btn-primary">Comenzar ahora</a>
+            <a href="#temario" class="btn btn-outline">Explorar temario</a>
+          </div>
+
+          <dl class="hero-stats">
+            <div>
+              <dt>+45 horas</dt>
+              <dd>En video HD</dd>
+            </div>
+            <div>
+              <dt>12 proyectos</dt>
+              <dd>De portafolio</dd>
+            </div>
+            <div>
+              <dt>Acceso total</dt>
+              <dd>Actualizaciones incluidas</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Tarjeta interactiva de código Java -->
+        <div class="code-card" aria-label="Ejemplo interactivo de código Java 21">
+          <div class="code-header">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="file-name">CursoService.java</span>
+            <button type="button" id="run-code-btn" class="run-btn">▶ Ejecutar</button>
+          </div>
+          <pre class="code-body"><code><span class="kw">public record</span> <span class="tp">Estudiante</span>(<span class="tp">String</span> nombre, <span class="kw">int</span> progreso) {}
+
+<span class="kw">var</span> alumnos = <span class="tp">List</span>.of(
+  <span class="kw">new</span> <span class="tp">Estudiante</span>(<span class="str">"Sofía"</span>, <span class="num">95</span>),
+  <span class="kw">new</span> <span class="tp">Estudiante</span>(<span class="str">"Mateo"</span>, <span class="num">100</span>)
+);
+
+alumnos.stream()
+  .filter(e -> e.progreso() >= <span class="num">90</span>)
+  .forEach(e -> <span class="tp">System</span>.out.println(<span class="str">"Listo para producción: "</span> + e.nombre()));</code></pre>
+          <div class="code-output" id="code-output" aria-live="polite">
+            <span class="output-label">Consola:</span>
+            <span id="code-output-text">Haz clic en "Ejecutar" para probar la salida.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section id="beneficios" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Metodología práctica</span>
+          <h2>¿Por qué aprender Java con este curso?</h2>
+          <p>Diseñado para llevarte de sintaxis básica a escribir código limpio, testeable y listo para entrevistas técnicas.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🧱</div>
+            <h3>Fundamentos y POO Sólida</h3>
+            <p>Domina encapsulamiento, herencia, polimorfismo, interfaces, genéricos y principios SOLID sin atajos.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⚡</div>
+            <h3>Java Moderno (17 &amp; 21)</h3>
+            <p>Usa Records, Pattern Matching, Streams, Lambdas, Optional y Virtual Threads aplicados a problemas reales.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🚀</div>
+            <h3>Spring Boot 3 y APIs REST</h3>
+            <p>Construye servicios robustos con Spring Data JPA, PostgreSQL, validación, manejo global de errores y JWT.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🛡️</div>
+            <h3>Testing y Contenedores</h3>
+            <p>Asegura la calidad de tu código con JUnit 5, Mockito, Testcontainers y empaquetado profesional en Docker.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Temario -->
+    <section id="temario" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Plan de estudios</span>
+          <h2>Temario paso a paso</h2>
+          <p>5 módulos estructurados con retos semanales y código fuente descargable.</p>
+        </div>
+
+        <div class="accordion" id="curriculum-accordion">
+          <div class="accordion-item is-open">
+            <button class="accordion-trigger" type="button" aria-expanded="true">
+              <span><strong>Módulo 1:</strong> Fundamentos del lenguaje y Java 21</span>
+              <span class="module-meta">8 horas • 14 lecciones</span>
+            </button>
+            <div class="accordion-panel">
+              <ul>
+                <li>Instalación de JDK 21, Maven/Gradle e IntelliJ IDEA</li>
+                <li>Tipos de datos, control de flujo, métodos y manejo de memoria (Stack vs Heap)</li>
+                <li>Excepciones checked/unchecked y buenas prácticas de depuración</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false">
+              <span><strong>Módulo 2:</strong> Programación Orientada a Objetos y SOLID</span>
+              <span class="module-meta">10 horas • 18 lecciones</span>
+            </button>
+            <div class="accordion-panel">
+              <ul>
+                <li>Clases, Records, Enums avanzados, interfaces y composición</li>
+                <li>Principios SOLID y patrones de diseño clave (Factory, Builder, Strategy)</li>
+                <li>Colecciones (List, Set, Map) y programación genérica</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false">
+              <span><strong>Módulo 3:</strong> Programación Funcional y Concurrencia</span>
+              <span class="module-meta">9 horas • 15 lecciones</span>
+            </button>
+            <div class="accordion-panel">
+              <ul>
+                <li>Expresiones Lambda, interfaces funcionales y API de Streams</li>
+                <li>Uso correcto de Optional y manejo de fechas con java.time</li>
+                <li>CompletableFuture, ExecutorService y Virtual Threads de Java 21</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false">
+              <span><strong>Módulo 4:</strong> Backend con Spring Boot 3, JPA y Seguridad</span>
+              <span class="module-meta">12 horas • 22 lecciones</span>
+            </button>
+            <div class="accordion-panel">
+              <ul>
+                <li>Inyección de dependencias, controladores REST y DTOs</li>
+                <li>Persistencia con Spring Data JPA, Hibernate y migraciones Flyway</li>
+                <li>Autenticación y autorización con Spring Security y tokens JWT</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false">
+              <span><strong>Módulo 5:</strong> Testing Profesional, Docker y Despliegue</span>
+              <span class="module-meta">6 horas • 11 lecciones</span>
+            </button>
+            <div class="accordion-panel">
+              <ul>
+                <li>Pruebas unitarias con JUnit 5 y Mockito</li>
+                <li>Pruebas de integración con MockMvc y Testcontainers</li>
+                <li>Dockerfiles multi-stage y despliegue en la nube</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Aprende construyendo</span>
+          <h2>Proyectos reales para tu portafolio</h2>
+          <p>Nada de ejercicios triviales. Terminarás el curso con tres aplicaciones completas en GitHub.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <span class="project-tag">CLI + Archivos</span>
+            <h3>Gestor Financiero Personal</h3>
+            <p>Aplicación modular en Java puro con persistencia JSON, Streams para reportes y cobertura de tests.</p>
+          </article>
+          <article class="project-card">
+            <span class="project-tag">Spring Boot + PostgreSQL</span>
+            <h3>API REST de Reservas Médicas</h3>
+            <p>Backend completo con autenticación JWT, roles de usuario, documentación OpenAPI/Swagger y paginación.</p>
+          </article>
+          <article class="project-card">
+            <span class="project-tag">Docker + Microservicios</span>
+            <h3>Sistema de Inventario y Pedidos</h3>
+            <p>Arquitectura desacoplada con comunicación entre servicios, resiliencia y despliegue automatizado en contenedores.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Precios -->
+    <section id="precios" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Inversión</span>
+          <h2>Elige el plan ideal para ti</h2>
+          <p>Pago único, sin suscripciones ocultas y con garantía de reembolso de 15 días.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <h3>Plan Autodidacta</h3>
+            <p class="price"><span>$49</span> USD</p>
+            <p class="price-desc">Ideal si prefieres avanzar a tu propio ritmo.</p>
+            <ul class="feature-list">
+              <li>✓ Acceso de por vida a los 5 módulos</li>
+              <li>✓ Código fuente de los 12 proyectos</li>
+              <li>✓ Certificado de finalización</li>
+              <li>✓ Acceso a la comunidad en Discord</li>
+            </ul>
+            <a href="#inscripcion" class="btn btn-outline full-width select-plan" data-plan="Autodidacta ($49)">Elegir Autodidacta</a>
+          </article>
+
+          <article class="pricing-card pricing-featured">
+            <span class="popular-pill">Más popular</span>
+            <h3>Plan Mentoría Pro</h3>
+            <p class="price"><span>$89</span> USD</p>
+            <p class="price-desc">Acompañamiento directo para acelerar tu primer empleo.</p>
+            <ul class="feature-list">
+              <li>✓ Todo lo incluido en Autodidacta</li>
+              <li>✓ Revisión personalizada de tu código en GitHub</li>
+              <li>✓ 4 sesiones grupales de Q&amp;A en vivo al mes</li>
+              <li>✓ Simulación de entrevista técnica Java</li>
+            </ul>
+            <a href="#inscripcion" class="btn btn-primary full-width select-plan" data-plan="Mentoría Pro ($89)">Elegir Mentoría Pro</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-light">
+      <div class="container faq-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Dudas comunes</span>
+          <h2>Preguntas frecuentes</h2>
+        </div>
+
+        <div class="accordion" id="faq-accordion">
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false">
+              <span>¿Necesito experiencia previa programando?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <p>No es obligatorio. El Módulo 1 empieza desde la instalación de herramientas y lógica básica, aunque si ya conoces otro lenguaje avanzarás aún más rápido.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false">
+              <span>¿Qué versión de Java se utiliza en el curso?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <p>Trabajamos con Java 21 LTS y Spring Boot 3.3+, las versiones estándar actuales en la industria empresarial.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false">
+              <span>¿Recibo certificado al terminar?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <p>Sí, al completar las lecciones y el proyecto final obtienes un certificado verificable para compartir en LinkedIn.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de inscripción -->
+    <section id="inscripcion" class="section cta-section">
+      <div class="container cta-box">
+        <div class="cta-info">
+          <span class="badge">Cupos abiertos • Cohorte 2026</span>
+          <h2>Reserva tu lugar hoy mismo</h2>
+          <p>Déjanos tus datos para recibir el enlace de acceso inmediato, la guía de preparación y el 15% de descuento de lanzamiento.</p>
+        </div>
+
+        <form id="enroll-form" class="enroll-form" novalidate>
+          <div class="form-group">
+            <label for="full-name">Nombre completo</label>
+            <input id="full-name" name="fullName" type="text" required placeholder="Ej. Camila Mendoza" />
+          </div>
+
+          <div class="form-group">
+            <label for="enroll-email">Correo electrónico</label>
+            <input id="enroll-email" name="email" type="email" required placeholder="camila@correo.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="plan-select">Plan de interés</label>
+            <select id="plan-select" name="plan">
+              <option value="Autodidacta ($49)">Plan Autodidacta ($49 USD)</option>
+              <option value="Mentoría Pro ($89)" selected>Plan Mentoría Pro ($89 USD)</option>
+            </select>
+          </div>
+
+          <button type="submit" id="enroll-btn" class="btn btn-primary full-width">
+            Solicitar acceso al curso
+          </button>
+
+          <p id="enroll-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 JavaPro Academy. Todos los derechos reservados.</p>
+      <div class="footer-links">
+        <a href="#temario">Temario</a>
+        <a href="#precios">Precios</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
