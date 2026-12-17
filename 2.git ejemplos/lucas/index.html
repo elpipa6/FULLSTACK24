@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaForge2 Academy | Domina Java 21 y Spring Boot</title>
+  <meta name="description"
+    content="Aprende Java desde cero hasta arquitectura de microservicios con Spring Boot 3, proyectos reales y mentoría experta." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand" aria-label="JavaForge Academy Inicio">
+        <span class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+            <line x1="6" y1="2" x2="6" y2="4" />
+            <line x1="10" y1="2" x2="10" y2="4" />
+            <line x1="14" y1="2" x2="14" y2="4" />
+          </svg>
+        </span>
+        <span class="brand-text">Java<strong>Forge</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#cursos">Cursos</a>
+        <a href="#ruta">Ruta</a>
+        <a href="#beneficios">Metodología</a>
+        <a href="#testimonios">Opiniones</a>
+        <a href="#precios">Precios</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" data-open-enroll="Cuenta Gratuita">Iniciar sesión</button>
+        <button class="btn btn-primary btn-sm" data-open-enroll="Prueba Gratuita 7 días">Empezar gratis</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            Actualizado a Java 21 LTS &amp; Spring Boot 3.4
+          </div>
+          <h1>
+            Domina <span class="text-gradient">Java moderno</span> y construye backend a escala real
+          </h1>
+          <p class="hero-subtitle">
+            De tus primeras líneas de código hasta microservicios en producción. Aprende con proyectos reales, código
+            limpio, testing profesional y mentoría en vivo.
+          </p>
+          <div class="hero-cta">
+            <a href="#cursos" class="btn btn-primary btn-lg">
+              Explorar cursos
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <button class="btn btn-secondary btn-lg" data-open-enroll="Clase de Prueba Gratis">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 3 20 12 6 21 6 3" />
+              </svg>
+              Ver clase gratis
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>+18,400</strong>
+              <span>Estudiantes activos</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <strong>4.9 / 5</strong>
+              <span>Valoración media</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <strong>94%</strong>
+              <span>Inserción laboral</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Java IDE Card -->
+        <div class="hero-visual reveal">
+          <div class="ide-window">
+            <div class="ide-header">
+              <div class="ide-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="ide-tabs" role="tablist">
+                <button class="ide-tab active" data-snippet="java21" role="tab" aria-selected="true">Main.java</button>
+                <button class="ide-tab" data-snippet="spring" role="tab" aria-selected="false">CourseAPI.java</button>
+                <button class="ide-tab" data-snippet="streams" role="tab" aria-selected="false">Analytics.java</button>
+              </div>
+              <button class="run-btn" id="runCodeBtn" title="Simular ejecución">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                Ejecutar
+              </button>
+            </div>
+            <div class="ide-body">
+              <pre><code id="codeDisplay"></code></pre>
+            </div>
+            <div class="ide-terminal" id="ideTerminal">
+              <div class="terminal-label">Consola JVM (OpenJDK 21)</div>
+              <div class="terminal-output" id="terminalOutput">
+                <span class="term-muted">Haz clic en "Ejecutar" para compilar y correr el código...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Strip -->
+    <section class="tech-strip" aria-label="Tecnologías del ecosistema Java">
+      <div class="container">
+        <p class="strip-label">DOMINA EL STACK QUE EXIGEN LAS EMPRESAS TECH</p>
+        <div class="tech-badges">
+          <span class="tech-pill">Java 21 LTS</span>
+          <span class="tech-pill">Spring Boot 3</span>
+          <span class="tech-pill">Spring Security</span>
+          <span class="tech-pill">Hibernate &amp; JPA</span>
+          <span class="tech-pill">Microservicios</span>
+          <span class="tech-pill">Docker &amp; K8s</span>
+          <span class="tech-pill">Apache Kafka</span>
+          <span class="tech-pill">JUnit 5 &amp; Mockito</span>
+          <span class="tech-pill">PostgreSQL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Catalog -->
+    <section class="section" id="cursos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Catálogo de formación</span>
+          <h2>Cursos diseñados para llevar tu carrera al siguiente nivel</h2>
+          <p>Cada curso incluye repositorio en GitHub, ejercicios evaluados, proyecto final desplegado y certificado
+            verificable.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filtrar cursos por nivel">
+          <button class="filter-btn active" data-filter="all">Todos (6)</button>
+          <button class="filter-btn" data-filter="Principiante">Principiante</button>
+          <button class="filter-btn" data-filter="Intermedio">Intermedio</button>
+          <button class="filter-btn" data-filter="Avanzado">Avanzado</button>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid">
+          <!-- Rendered dynamically by index.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Roadmap -->
+    <section class="section section-alt" id="ruta">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Ruta de aprendizaje</span>
+          <h2>Un camino claro, paso a paso, sin lagunas</h2>
+          <p>Sigue nuestra ruta estructurada para pasar de cero experiencia a ingeniero Backend Java listo para
+            producción.</p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card reveal">
+            <div class="roadmap-step">01</div>
+            <h3>Fundamentos &amp; POO</h3>
+            <p>Sintaxis moderna, tipos, colecciones, encapsulamiento, herencia, polimorfismo y principios SOLID desde el
+              día uno.</p>
+            <span class="roadmap-meta">4 semanas • 1 proyecto</span>
+          </article>
+
+          <article class="roadmap-card reveal">
+            <div class="roadmap-step">02</div>
+            <h3>Java Moderno &amp; Datos</h3>
+            <p>Programación funcional con Lambdas y Streams, Records, Pattern Matching, JDBC, SQL y persistencia con
+              Hibernate/JPA.</p>
+            <span class="roadmap-meta">5 semanas • 2 proyectos</span>
+          </article>
+
+          <article class="roadmap-card reveal">
+            <div class="roadmap-step">03</div>
+            <h3>Spring Boot &amp; Seguridad</h3>
+            <p>APIs REST profesionales, arquitectura hexagonal, autenticación JWT/OAuth2, validación, documentación
+              OpenAPI y tests.</p>
+            <span class="roadmap-meta">6 semanas • 2 proyectos</span>
+          </article>
+
+          <article class="roadmap-card reveal">
+            <div class="roadmap-step">04</div>
+            <h3>Cloud &amp; Microservicios</h3>
+            <p>Spring Cloud, eventos asíncronos con Kafka, Virtual Threads, observabilidad, Docker y despliegue continuo
+              en la nube.</p>
+            <span class="roadmap-meta">6 semanas • Proyecto Capstone</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits / Methodology -->
+    <section class="section" id="beneficios">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">¿Por qué JavaForge?</span>
+          <h2>Aprende programando como en un equipo real</h2>
+          <p>Olvídate de teoría interminable y diapositivas obsoletas. Aquí escribes código de producción desde la
+            primera semana.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3>Proyectos de portafolio</h3>
+            <p>Construye una pasarela de pagos, un sistema de reservas distribuido y una API bancaria lista para mostrar
+              en entrevistas.</p>
+          </div>
+
+          <div class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3>Code Reviews y Mentoría</h3>
+            <p>Ingenieros Senior revisan tus Pull Requests semanalmente y resuelven dudas en vivo en nuestra comunidad
+              privada.</p>
+          </div>
+
+          <div class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3>Certificado verificable</h3>
+            <p>Obtén credenciales digitales con ID único verificable para añadir directamente a tu perfil de LinkedIn y
+              CV.</p>
+          </div>
+
+          <div class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+            </div>
+            <h3>Siempre actualizado</h3>
+            <p>Cada nueva versión LTS de Java y Spring Boot se incorpora al temario sin costes adicionales para miembros
+              activos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-alt" id="testimonios">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Comunidad</span>
+          <h2>Lo que dicen nuestros egresados</h2>
+          <p>Miles de desarrolladores ya impulsaron su carrera en startups y empresas Fortune 500.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p class="quote">
+              "Llegué sabiendo solo lo básico de la universidad y en 4 meses conseguí mi primer puesto como Java Backend
+              Developer. El módulo de Spring Boot y Testing marcó la diferencia en mi prueba técnica."
+            </p>
+            <div class="author">
+              <div class="avatar avatar-1">CM</div>
+              <div>
+                <strong>Camila Mendoza</strong>
+                <span>Backend Developer @ Fintech Latam</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p class="quote">
+              "El curso de Microservicios y Virtual Threads es oro puro. Apliqué los patrones de resiliencia y Kafka
+              directamente en el proyecto de mi empresa y logré un ascenso a Senior."
+            </p>
+            <div class="author">
+              <div class="avatar avatar-2">DR</div>
+              <div>
+                <strong>Diego Rojas</strong>
+                <span>Senior Java Engineer @ Globant</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p class="quote">
+              "La calidad de las explicaciones y las revisiones de código no tienen comparación. Por fin entendí
+              arquitectura hexagonal, Streams y JPA sin sentir que estaba memorizando magia."
+            </p>
+            <div class="author">
+              <div class="avatar avatar-3">SL</div>
+              <div>
+                <strong>Sofía Herrera</strong>
+                <span>Full Stack Developer @ MercadoLibre</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="precios">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Planes y precios</span>
+          <h2>Invierte en una habilidad con demanda global</h2>
+          <p>Cancela cuando quieras. Garantía de satisfacción total de 14 días sin preguntas.</p>
+
+          <div class="billing-toggle" role="group" aria-label="Periodo de facturación">
+            <span class="billing-label active" id="monthlyLabel">Mensual</span>
+            <button class="switch" id="billingSwitch" role="switch" aria-checked="false"
+              aria-label="Cambiar a facturación anual">
+              <span class="switch-thumb"></span>
+            </button>
+            <span class="billing-label" id="annualLabel">
+              Anual <span class="save-badge">Ahorra 30%</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Free Tier -->
+          <article class="pricing-card reveal">
+            <div class="pricing-top">
+              <h3>Explorador</h3>
+              <p>Ideal para dar tus primeros pasos en Java sin compromiso.</p>
+              <div class="price">
+                <span class="currency">$</span>
+                <span class="amount" data-monthly="0" data-annual="0">0</span>
+                <span class="period">/mes</span>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li>Acceso al curso introductorio de Java 21</li>
+              <li>15 ejercicios interactivos guiados</li>
+              <li>Acceso a la comunidad en Discord</li>
+              <li class="muted">Proyectos con Code Review</li>
+              <li class="muted">Certificados verificables</li>
+            </ul>
+            <button class="btn btn-secondary btn-full" data-open-enroll="Plan Explorador (Gratis)">Comenzar
+              gratis</button>
+          </article>
+
+          <!-- Pro Tier -->
+          <article class="pricing-card featured reveal">
+            <div class="popular-badge">Más popular</div>
+            <div class="pricing-top">
+              <h3>Pro Developer</h3>
+              <p>Acceso total a todos los cursos, proyectos y mentorías.</p>
+              <div class="price">
+                <span class="currency">$</span>
+                <span class="amount" data-monthly="29" data-annual="20">29</span>
+                <span class="period">/mes</span>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li>Acceso ilimitado a los 6 cursos y futuros lanzamientos</li>
+              <li>Proyectos reales con Code Review semanal</li>
+              <li>Sesiones de mentoría en vivo todos los jueves</li>
+              <li>Certificados verificables por cada curso</li>
+              <li>Preparación para entrevistas técnicas Java</li>
+            </ul>
+            <button class="btn btn-primary btn-full" data-open-enroll="Plan Pro Developer">Suscribirme a Pro</button>
+          </article>
+
+          <!-- Teams Tier -->
+          <article class="pricing-card reveal">
+            <div class="pricing-top">
+              <h3>Equipos</h3>
+              <p>Capacita a tu equipo de ingeniería con seguimiento dedicado.</p>
+              <div class="price">
+                <span class="currency">$</span>
+                <span class="amount" data-monthly="79" data-annual="55">79</span>
+                <span class="period">/mes</span>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li>Todo lo incluido en Pro para hasta 5 licencias</li>
+              <li>Panel de progreso y métricas por desarrollador</li>
+              <li>Workshops privados sobre tu arquitectura</li>
+              <li>Facturación empresarial y soporte prioritario</li>
+              <li>Rutas personalizadas de onboarding</li>
+            </ul>
+            <button class="btn btn-secondary btn-full" data-open-enroll="Plan Equipos">Hablar con ventas</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-container">
+        <div class="section-header reveal">
+          <span class="section-tag">Preguntas frecuentes</span>
+          <h2>Resolvemos tus dudas</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              <span>¿Necesito experiencia previa programando para empezar?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No es necesario. Nuestro curso de <strong>Java 21 Desde Cero</strong> comienza desde la instalación del
+                entorno y la lógica de programación, avanzando de forma progresiva hasta programación orientada a
+                objetos.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              <span>¿Qué versión de Java y herramientas utilizaremos?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Trabajamos con <strong>Java 21 LTS</strong>, Spring Boot 3, Maven/Gradle, IntelliJ IDEA (versión
+                Community gratuita), Docker y PostgreSQL. Todo está actualizado a los estándares actuales de la
+                industria.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              <span>¿Los cursos son en vivo o a mi propio ritmo?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Las lecciones están grabadas en alta definición para que avances a tu ritmo 24/7, complementadas con
+                sesiones semanales en vivo para resolver dudas, hacer live-coding y revisar proyectos.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              <span>¿Puedo cancelar mi suscripción o pedir reembolso?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Sí. Puedes cancelar tu renovación con un clic desde tu perfil en cualquier momento. Además, cuentas con
+                una garantía de reembolso del 100% durante los primeros 14 días.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2>Recibe gratis nuestra guía PDF: <em>"Java 21 &amp; Spring Boot Roadmap"</em></h2>
+          <p>Únete a más de 18,000 desarrolladores y recibe recursos semanales, retos de código y acceso anticipado a
+            talleres gratuitos.</p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" id="newsletterEmail" placeholder="tu@correo.com" aria-label="Correo electrónico"
+              required />
+            <button type="submit" class="btn btn-primary">Descargar guía gratis</button>
+          </form>
+          <small class="form-note">Cero spam. Puedes darte de baja en cualquier momento.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="brand">
+          <span class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+              <line x1="6" y1="2" x2="6" y2="4" />
+              <line x1="10" y1="2" x2="10" y2="4" />
+              <line x1="14" y1="2" x2="14" y2="4" />
+            </svg>
+          </span>
+          <span class="brand-text">Java<strong>Forge</strong></span>
+        </a>
+        <p>Academia especializada en ingeniería Backend con Java moderno, Spring Boot y arquitecturas distribuidas.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Academia</h4>
+        <a href="#cursos">Catálogo de cursos</a>
+        <a href="#ruta">Ruta Backend</a>
+        <a href="#beneficios">Metodología</a>
+        <a href="#precios">Planes y precios</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Recursos</h4>
+        <a href="#faq">Preguntas frecuentes</a>
+        <a href="#testimonios">Casos de éxito</a>
+        <a href="#" data-open-enroll="Taller Gratuito">Talleres gratuitos</a>
+        <a href="#" data-open-enroll="Becas Estudiantiles">Programa de becas</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Términos de uso</a>
+        <a href="#">Política de privacidad</a>
+        <a href="#">Política de reembolsos</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 JavaForge Academy. Todos los derechos reservados.</p>
+      <p>Hecho con café y Java 21 LTS.</p>
+    </div>
+  </footer>
+
+  <!-- Course Syllabus Modal -->
+  <div class="modal-backdrop" id="syllabusModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="syllabusTitle">
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal aria-label="Cerrar modal">&times;</button>
+      <div class="modal-badge" id="syllabusLevel">Nivel</div>
+      <h3 id="syllabusTitle">Título del curso</h3>
+      <p class="modal-desc" id="syllabusDesc"></p>
+      <div class="modal-meta" id="syllabusMeta"></div>
+      <h4 class="syllabus-heading">Temario principal</h4>
+      <ul class="syllabus-list" id="syllabusList"></ul>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" data-close-modal>Cerrar</button>
+        <button class="btn btn-primary" id="syllabusEnrollBtn">Inscribirme ahora</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enrollment Modal -->
+  <div class="modal-backdrop" id="enrollModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="enrollTitle">
+    <div class="modal-card modal-sm">
+      <button class="modal-close" data-close-modal aria-label="Cerrar modal">&times;</button>
+      <div class="modal-badge">Acceso inmediato</div>
+      <h3 id="enrollTitle">Empieza hoy en JavaForge</h3>
+      <p class="modal-desc" id="enrollPlanText">Plan seleccionado: Prueba Gratuita</p>
+      <form class="enroll-form" id="enrollForm">
+        <div class="field">
+          <label for="enrollName">Nombre completo</label>
+          <input type="text" id="enrollName" placeholder="Ej. Lucas Castillo" required />
+        </div>
+        <div class="field">
+          <label for="enrollEmail">Correo electrónico</label>
+          <input type="email" id="enrollEmail" placeholder="lucas@ejemplo.com" required />
+        </div>
+        <div class="field">
+          <label for="enrollLevel">Tu nivel actual en Java</label>
+          <select id="enrollLevel">
+            <option value="cero">Desde cero</option>
+            <option value="basico">Conozco lo básico / POO</option>
+            <option value="intermedio">Uso Java y quiero dominar Spring Boot</option>
+            <option value="avanzado">Busco microservicios y alto rendimiento</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Crear mi acceso</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="index.js"></script>
+</body>
+
+</html>
